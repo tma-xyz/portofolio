@@ -3,3 +3,5 @@ vendor/
 .env
 dist/
 .env
+.env
+.env.local
