@@ -55,8 +55,10 @@ export default function Portfolio() {
           {shown === 'projects' &&
             projects.map((p, i) => (
               <article key={p.title} className="card" style={{ '--i': i }}>
-                <div className="card__thumb" style={p.image ? { backgroundImage: `url(${p.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : thumb(p.hue)}>
-                  {!p.image && <span>{p.title}</span>}
+                <div className="card__thumb" style={!p.image ? thumb(p.hue) : {}}>
+                  {p.image
+                    ? <img src={p.image} alt={p.title} loading="lazy" decoding="async" />
+                    : <span>{p.title}</span>}
                 </div>
                 <h4>{p.title}</h4>
                 <p>{p.desc}</p>

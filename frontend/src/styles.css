@@ -780,57 +780,51 @@ iframe { max-width: 100%; }
     box-sizing: border-box !important;
   }
 
-  /* --- CARD PROJECT: semua sama tinggi 320px, flex column --- */
+  /* --- CARD PROJECT: ngikutin isi, hapus fixed height --- */
   .grid > .card {
-    height: 320px !important;
-    display: flex !important;
-    flex-direction: column !important;
+    height: auto !important;
+    min-height: unset !important;
+    display: block !important;
     overflow: hidden !important;
-    padding: 12px !important;
+    padding: 10px !important;
     box-sizing: border-box !important;
   }
 
-  /* --- FOTO PROJECT: width 100%, tinggi auto, max 180px, contain biar logo tidak melar --- */
+  /* --- FOTO PROJECT: ngikutin ukuran logo, tidak memaksa rasio --- */
   .card__thumb:not(.card__thumb--cert) {
     width: 100% !important;
     height: auto !important;
-    min-height: 80px !important;
-    max-height: 180px !important;
-    flex-shrink: 0 !important;
+    min-height: unset !important;
+    max-height: unset !important;
+    flex-shrink: unset !important;
     aspect-ratio: unset !important;
     display: block !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     overflow: hidden !important;
     background-color: #fff !important;
-    /* override inline style backgroundSize: 'cover' dari Portfolio.jsx */
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-    margin-bottom: 14px !important;
+    margin-bottom: 10px !important;
+    padding: 0 !important;
   }
   .card__thumb:not(.card__thumb--cert) img {
     width: 100% !important;
     height: auto !important;
-    max-height: 180px !important;
+    max-height: unset !important;
     object-fit: contain !important;
     object-position: center !important;
     display: block !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     background: #fff !important;
   }
 
-  /* --- TEKS + TOMBOL di bawah foto: isi sisa ruang --- */
+  /* Teks & tombol di bawah foto: normal flow */
   .grid > .card > h4,
   .grid > .card > p,
   .grid > .card > a {
-    flex-shrink: 0 !important;
-  }
-  .grid > .card > p {
-    flex: 1 !important;
-    overflow: hidden !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
+    flex: unset !important;
+    flex-shrink: unset !important;
   }
 
   /* --- SERTIFIKAT: kembalikan ke asli, tinggi ngikutin foto --- */
