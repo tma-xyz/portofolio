@@ -780,12 +780,22 @@ iframe { max-width: 100%; }
     box-sizing: border-box !important;
   }
 
-  /* --- FOTO PROJECT: wajib full, tidak boleh ke-cut --- */
-  /* Hanya untuk project (bukan sertifikat) */
+  /* --- CARD PROJECT: semua sama tinggi 320px, flex column --- */
+  .grid > .card {
+    height: 320px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* --- FOTO PROJECT: tinggi fixed 160px, contain biar logo utuh --- */
   .card__thumb:not(.card__thumb--cert) {
-    height: auto !important;
-    aspect-ratio: 16 / 10 !important;
+    height: 160px !important;
     width: 100% !important;
+    flex-shrink: 0 !important;
+    aspect-ratio: unset !important;
     display: block !important;
     border-radius: 12px !important;
     overflow: hidden !important;
@@ -803,6 +813,20 @@ iframe { max-width: 100%; }
     display: block !important;
     border-radius: 12px !important;
     background: #fff !important;
+  }
+
+  /* --- TEKS + TOMBOL di bawah foto: isi sisa ruang --- */
+  .grid > .card > h4,
+  .grid > .card > p,
+  .grid > .card > a {
+    flex-shrink: 0 !important;
+  }
+  .grid > .card > p {
+    flex: 1 !important;
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
   }
 
   /* --- SERTIFIKAT: kembalikan ke asli, tinggi ngikutin foto --- */
