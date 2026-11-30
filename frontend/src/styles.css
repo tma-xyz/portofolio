@@ -653,14 +653,17 @@ iframe { max-width: 100%; }
     padding-right: 16px !important;
   }
 
-  /* --- All grids → 1 kolom --- */
-  .grid,
+  /* --- All grids → 1 kolom, KECUALI .grid portfolio tetap 2 kolom --- */
   .hero,
   .about__top,
   .about__cols,
   .contact__grid,
   .stats {
     grid-template-columns: 1fr !important;
+  }
+  /* Grid portfolio (project/sertifikat/tech) tetap 2 kolom menyamping */
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 
   /* --- Navbar: pastikan muat, jangan overflow --- */
