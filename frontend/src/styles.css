@@ -790,16 +790,19 @@ iframe { max-width: 100%; }
     box-sizing: border-box !important;
   }
 
-  /* --- FOTO PROJECT: tinggi fixed 160px, contain biar logo utuh --- */
+  /* --- FOTO PROJECT: width 100%, tinggi auto, max 180px, contain biar logo tidak melar --- */
   .card__thumb:not(.card__thumb--cert) {
-    height: 160px !important;
     width: 100% !important;
+    height: auto !important;
+    min-height: 80px !important;
+    max-height: 180px !important;
     flex-shrink: 0 !important;
     aspect-ratio: unset !important;
     display: block !important;
     border-radius: 12px !important;
     overflow: hidden !important;
     background-color: #fff !important;
+    /* override inline style backgroundSize: 'cover' dari Portfolio.jsx */
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -807,7 +810,8 @@ iframe { max-width: 100%; }
   }
   .card__thumb:not(.card__thumb--cert) img {
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
+    max-height: 180px !important;
     object-fit: contain !important;
     object-position: center !important;
     display: block !important;
