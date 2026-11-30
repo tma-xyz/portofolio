@@ -639,7 +639,7 @@ iframe { max-width: 100%; }
   /* --- Layout & overflow prevention --- */
   .page, .site, .section,
   .hero, .about__top, .about__cols, .about__right,
-  .contact__grid, .grid, .stats, .tabs,
+  .contact__grid, .stats, .tabs,
   .card, .cert, .tech, .panel, .glass,
   .music, .scroll, .item, .stat, .social {
     max-width: 100% !important;
@@ -647,6 +647,14 @@ iframe { max-width: 100%; }
     overflow-x: hidden !important;
     box-sizing: border-box !important;
   }
+
+  /* Portfolio section dan grid: JANGAN hidden, biar bisa scroll horizontal */
+  .portfolio,
+  .section.portfolio {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+  /* .grid sendiri override overflow ke auto untuk scroll */
 
   .section {
     padding-left: 16px !important;
@@ -667,12 +675,15 @@ iframe { max-width: 100%; }
     flex-direction: row !important;
     overflow-x: auto !important;
     overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch !important;
     scroll-snap-type: x mandatory !important;
     gap: 14px !important;
-    padding: 0 4px 12px !important;
-    /* sembunyikan scrollbar tapi tetap bisa scroll */
-    -webkit-overflow-scrolling: touch !important;
+    padding: 0 16px 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
     scrollbar-width: none !important;
+    touch-action: pan-x !important;
   }
   .grid::-webkit-scrollbar {
     display: none !important;
