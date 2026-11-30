@@ -736,8 +736,8 @@ iframe { max-width: 100%; }
   }
 
   /* --- FOTO PROJECT: wajib full, tidak boleh ke-cut --- */
-  /* Background-image style (dari Portfolio.jsx inline style) */
-  .card__thumb {
+  /* Hanya untuk project (bukan sertifikat) */
+  .card__thumb:not(.card__thumb--cert) {
     height: auto !important;
     aspect-ratio: 16 / 10 !important;
     width: 100% !important;
@@ -749,15 +749,39 @@ iframe { max-width: 100%; }
     background-repeat: no-repeat !important;
     margin-bottom: 14px !important;
   }
-  /* Jika ada img di dalam thumb */
-  .card__thumb img {
+  .card__thumb:not(.card__thumb--cert) img {
     width: 100% !important;
     height: 100% !important;
-    aspect-ratio: 16 / 10 !important;
     object-fit: cover !important;
     object-position: center !important;
     display: block !important;
     border-radius: 12px !important;
+  }
+
+  /* --- SERTIFIKAT: kembalikan ke asli, tinggi ngikutin foto --- */
+  .card__thumb--cert {
+    height: auto !important;
+    aspect-ratio: unset !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: block !important;
+    border: none !important;
+    border-radius: 8px !important;
+    margin-bottom: 0 !important;
+    background: none !important;
+  }
+  .card__thumb--cert img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: unset !important;
+    object-fit: contain !important;
+    display: block !important;
+    border-radius: 8px !important;
+    background: var(--text) !important;
+  }
+  .cert {
+    padding: 8px !important;
+    height: fit-content !important;
   }
 
   /* Card secara keseluruhan */
