@@ -18,6 +18,15 @@ body {
   font-family: var(--heading);
   overflow-x: hidden;
 }
+/* Mobile global safety: prevent horizontal scroll on all devices */
+@media (max-width: 768px) {
+  *, *::before, *::after { box-sizing: border-box !important; }
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
 button, input, textarea { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 .accent, .blue { color: var(--accent); }              /* .blue = alias lama (dipakai About/Contact) */
@@ -198,11 +207,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 24px;
 }
 @media (max-width: 768px) {
-  .photo {
-    height: 420px;
-    border-radius: 18px;
-    margin-top: -20px;
-  }
+  /* Dihapus - digabung ke blok mobile fix komprehensif di bawah */
 }
 .photo__alt { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .photo__dot { position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 12px 2px rgba(255, 255, 255, .8); opacity: 0; transition: opacity .35s; pointer-events: none; }
@@ -541,6 +546,9 @@ iframe { max-width: 100%; }
   overflow: hidden;
   display: block;
   margin-bottom: 14px;
+  /* background-image fallback: cover + center */
+  background-size: cover;
+  background-position: center;
 }
 .card__thumb img {
   width: 100%;
@@ -622,5 +630,225 @@ iframe { max-width: 100%; }
   .about__name {
     background: none;
     color: #FFF5E6;
+  }
+}
+
+/* ============ MOBILE FIX KOMPREHENSIF (max-width: 768px) ============ */
+@media (max-width: 768px) {
+
+  /* --- Layout & overflow prevention --- */
+  .page, .site, .section,
+  .hero, .about__top, .about__cols, .about__right,
+  .contact__grid, .grid, .stats, .tabs,
+  .card, .cert, .tech, .panel, .glass,
+  .music, .scroll, .item, .stat, .social {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .section {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* --- All grids → 1 kolom --- */
+  .grid,
+  .hero,
+  .about__top,
+  .about__cols,
+  .contact__grid,
+  .stats {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* --- Navbar: pastikan muat, jangan overflow --- */
+  .nav {
+    max-width: calc(100vw - 16px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    overflow: hidden !important;
+  }
+  .nav button {
+    padding: 0 10px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+
+  /* --- Mascot avatar (PP kecil di navbar) --- */
+  .mascot, .mascot__head {
+    width: 28px !important;
+    height: 28px !important;
+    flex-shrink: 0 !important;
+    object-fit: cover !important;
+  }
+
+  /* --- Judul & heading: max 28px, word wrap --- */
+  .hero__title {
+    font-size: clamp(24px, 7vw, 28px) !important;
+    line-height: 1.2 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+  .sec-title {
+    font-size: clamp(22px, 6.5vw, 28px) !important;
+    line-height: 1.2 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  .about__hi {
+    font-size: clamp(22px, 6.5vw, 28px) !important;
+    line-height: 1.2 !important;
+    word-wrap: break-word !important;
+  }
+  .about__name {
+    font-size: clamp(22px, 6vw, 28px) !important;
+    line-height: 1.2 !important;
+    word-wrap: break-word !important;
+  }
+  h1, h2, h3, h4, h5 {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* --- Tombol: wrap, jangan numpuk --- */
+  .hero__btns {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  .hero__btns .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  .findme {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+  .btn {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* --- FOTO PROJECT: wajib full, tidak boleh ke-cut --- */
+  /* Background-image style (dari Portfolio.jsx inline style) */
+  .card__thumb {
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    width: 100% !important;
+    display: block !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    margin-bottom: 14px !important;
+  }
+  /* Jika ada img di dalam thumb */
+  .card__thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    border-radius: 12px !important;
+  }
+
+  /* Card secara keseluruhan */
+  .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+  }
+
+  /* --- Foto profil / About (.photo) --- */
+  .photo {
+    width: 100% !important;
+    max-width: 300px !important;
+    height: 360px !important;
+    margin: 0 auto 24px !important;
+    border-radius: 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* --- Contact & panel --- */
+  .panel {
+    padding: 16px !important;
+    box-sizing: border-box !important;
+  }
+  .contact__grid {
+    padding: 0 !important;
+  }
+  .contact__socials {
+    width: 100% !important;
+  }
+  .social {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* --- Music / spotify --- */
+  .music {
+    padding: 14px !important;
+    box-sizing: border-box !important;
+  }
+  .music iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* --- Tech grid --- */
+  .tech {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* --- Scroll container --- */
+  .scroll, .scroll--h {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* --- About kanan --- */
+  .about__right {
+    padding-left: 0 !important;
+    width: 100% !important;
+  }
+  .about__text {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .about__top > * {
+    text-align: center !important;
+    min-width: 0 !important;
+  }
+  .about__top .btn {
+    margin: 0 auto !important;
+  }
+
+  /* --- Misc overflow guards --- */
+  img, svg, canvas, iframe, video {
+    max-width: 100% !important;
+  }
+  pre, code {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    word-break: break-all !important;
+  }
+
+  /* --- Stats grid 1 col --- */
+  .stats {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
   }
 }
