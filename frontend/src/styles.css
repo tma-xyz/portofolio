@@ -558,9 +558,9 @@ iframe { max-width: 100%; }
   width: 100%;
   height: 150px;
   aspect-ratio: unset;
-  padding: 12px;
+  padding: 0;
   margin: 0 0 14px 0;
-  background: #fff;
+  background: none;
   border-radius: 12px;
 }
 .card__thumb img {
@@ -573,8 +573,17 @@ iframe { max-width: 100%; }
 .card__thumb:not(.card__thumb--cert) img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+  border-radius: 12px;
+}
+/* Khusus EduSpace (card pertama): background putih + padding + contain */
+.grid > .card:first-child .card__thumb:not(.card__thumb--cert) {
+  background: #fff;
+  padding: 12px;
+}
+.grid > .card:first-child .card__thumb:not(.card__thumb--cert) img {
+  object-fit: contain;
   border-radius: 8px;
 }
 
@@ -738,7 +747,7 @@ iframe { max-width: 100%; }
     box-sizing: border-box !important;
   }
 
-  /* ─── FOTO PROJECT: tinggi sama 150px, background putih, padding 12px, contain center ─── */
+  /* ─── FOTO PROJECT: tinggi sama 150px, Nufora & STPN full bleed cover ─── */
   .card__thumb:not(.card__thumb--cert) {
     width: 100% !important;
     height: 150px !important;
@@ -747,16 +756,25 @@ iframe { max-width: 100%; }
     display: block !important;
     border-radius: 10px !important;
     overflow: hidden !important;
-    background: #fff !important;
+    background: none !important;
     margin: 0 0 10px 0 !important;
-    padding: 12px !important;
+    padding: 0 !important;
   }
   .card__thumb:not(.card__thumb--cert) img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center !important;
     display: block !important;
+    border-radius: 10px !important;
+  }
+  /* Khusus EduSpace (card pertama): background putih + padding + contain */
+  .grid > .card:first-child .card__thumb:not(.card__thumb--cert) {
+    background: #fff !important;
+    padding: 12px !important;
+  }
+  .grid > .card:first-child .card__thumb:not(.card__thumb--cert) img {
+    object-fit: contain !important;
     border-radius: 8px !important;
   }
 
