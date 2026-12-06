@@ -553,9 +553,10 @@ iframe { max-width: 100%; }
 .card__thumb:not(.card__thumb--cert) {
   width: 100%;
   height: auto;
-  aspect-ratio: 7 / 4;
+  aspect-ratio: unset;
   padding: 0;
-  margin: 0;
+  margin: 0 0 14px 0;
+  background: #0F2A5C;
   border-radius: 12px 12px 0 0;
 }
 .card__thumb img {
@@ -566,7 +567,9 @@ iframe { max-width: 100%; }
   border-radius: 12px;
 }
 .card__thumb:not(.card__thumb--cert) img {
-  object-fit: cover;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
   object-position: center;
   border-radius: 12px 12px 0 0;
 }
@@ -731,26 +734,23 @@ iframe { max-width: 100%; }
     box-sizing: border-box !important;
   }
 
-  /* ─── FOTO PROJECT: full bleed, rasio 7:4, cover, center, border-radius atas saja ─── */
+  /* ─── FOTO PROJECT: width 100%, height auto, contain, tanpa crop & tanpa putih ─── */
   .card__thumb:not(.card__thumb--cert) {
     width: 100% !important;
     height: auto !important;
-    aspect-ratio: 7 / 4 !important;
+    aspect-ratio: unset !important;
     flex-shrink: 0 !important;
     display: block !important;
     border-radius: 10px 10px 0 0 !important;
     overflow: hidden !important;
-    background: none !important;
-    background-size: cover !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-    margin: 0 !important;
+    background: #0F2A5C !important;
+    margin: 0 0 10px 0 !important;
     padding: 0 !important;
   }
   .card__thumb:not(.card__thumb--cert) img {
     width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
+    height: auto !important;
+    object-fit: contain !important;
     object-position: center !important;
     display: block !important;
     border-radius: 10px 10px 0 0 !important;
