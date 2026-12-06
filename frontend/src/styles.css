@@ -551,8 +551,10 @@ iframe { max-width: 100%; }
   background-position: center;
 }
 .card__thumb:not(.card__thumb--cert) {
+  width: 100%;
   height: auto;
-  aspect-ratio: 7 / 5;
+  aspect-ratio: 7 / 4;
+  background: #fff;
   padding: 0;
 }
 .card__thumb img {
@@ -563,8 +565,9 @@ iframe { max-width: 100%; }
   border-radius: 12px;
 }
 .card__thumb:not(.card__thumb--cert) img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  background: #fff;
   border-radius: 12px;
 }
 
@@ -728,16 +731,17 @@ iframe { max-width: 100%; }
     box-sizing: border-box !important;
   }
 
-  /* ─── FOTO PROJECT: rasio 7:5, cover, center, full tanpa sisa putih ─── */
+  /* ─── FOTO PROJECT: rasio 7:4, contain, center, background putih ─── */
   .card__thumb:not(.card__thumb--cert) {
     width: 100% !important;
     height: auto !important;
-    aspect-ratio: 7 / 5 !important;
+    aspect-ratio: 7 / 4 !important;
     flex-shrink: 0 !important;
     display: block !important;
     border-radius: 10px !important;
     overflow: hidden !important;
-    background-size: cover !important;
+    background-color: #fff !important;
+    background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
     margin-bottom: 10px !important;
@@ -746,9 +750,10 @@ iframe { max-width: 100%; }
   .card__thumb:not(.card__thumb--cert) img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
     object-position: center !important;
     display: block !important;
+    background: #fff !important;
     border-radius: 10px !important;
   }
 
