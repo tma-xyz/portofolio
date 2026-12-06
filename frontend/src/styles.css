@@ -725,7 +725,7 @@ iframe { max-width: 100%; }
   }
   .grid::-webkit-scrollbar { display: none !important; }
 
-  /* ─── CARD PROJECT: 78% lebar, flex column agar tombol Detail selalu muncul ─── */
+  /* ─── CARD PROJECT: 78% lebar, tinggi auto mengikuti isi ─── */
   .grid > .card {
     min-width: 78% !important;
     max-width: 78% !important;
@@ -733,15 +733,18 @@ iframe { max-width: 100%; }
     flex-shrink: 0 !important;
     scroll-snap-align: center !important;
     height: auto !important;
-    min-height: 290px !important;
+    min-height: unset !important;
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
-    padding: 12px !important;
+    padding: 12px 12px 16px !important;
+  }
+  .grid > .card > p {
+    margin-bottom: 14px !important;
   }
   .grid > .card > .btn {
-    margin-top: auto !important;
+    margin-top: 0 !important;
     align-self: flex-start !important;
   }
 
