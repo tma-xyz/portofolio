@@ -554,8 +554,9 @@ iframe { max-width: 100%; }
   width: 100%;
   height: auto;
   aspect-ratio: 7 / 4;
-  background: #fff;
   padding: 0;
+  margin: 0;
+  border-radius: 12px 12px 0 0;
 }
 .card__thumb img {
   width: 100%;
@@ -565,10 +566,9 @@ iframe { max-width: 100%; }
   border-radius: 12px;
 }
 .card__thumb:not(.card__thumb--cert) img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
-  background: #fff;
-  border-radius: 12px;
+  border-radius: 12px 12px 0 0;
 }
 
 /* SERTIFIKAT DOANG - TINGGI NGIKUTIN FOTO, TAPI POJOK TETEP BULET */
@@ -731,30 +731,29 @@ iframe { max-width: 100%; }
     box-sizing: border-box !important;
   }
 
-  /* ─── FOTO PROJECT: rasio 7:4, contain, center, background putih ─── */
+  /* ─── FOTO PROJECT: full bleed, rasio 7:4, cover, center, border-radius atas saja ─── */
   .card__thumb:not(.card__thumb--cert) {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 7 / 4 !important;
     flex-shrink: 0 !important;
     display: block !important;
-    border-radius: 10px !important;
+    border-radius: 10px 10px 0 0 !important;
     overflow: hidden !important;
-    background-color: #fff !important;
-    background-size: contain !important;
+    background: none !important;
+    background-size: cover !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-    margin-bottom: 10px !important;
+    margin: 0 !important;
     padding: 0 !important;
   }
   .card__thumb:not(.card__thumb--cert) img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center !important;
     display: block !important;
-    background: #fff !important;
-    border-radius: 10px !important;
+    border-radius: 10px 10px 0 0 !important;
   }
 
   /* ─── SERTIFIKAT: tinggi ngikutin foto ─── */
