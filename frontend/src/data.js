@@ -32,7 +32,7 @@ export const experience = [
 const IMG = `${import.meta.env.BASE_URL}images/`
 
 export const projects = [
-  { title: 'Website Belajar Digital', image: IMG + 'edu.png', desc: 'Website yang digunakan untuk para pelajar untuk belajar secara online.', hue: 130, link: 'https://tma-xyz.github.io/EduSpace/' },
+  { title: 'Website Belajar Digital', image: IMG + 'edu.png', desc: 'Website yang digunakan untuk para pelajar untuk belajar secara online.', hue: 130, link: 'https://eduspace.tmaxyz.my.id/' },
   { title: 'Website Toko Online', image: IMG + 'nfr.png', desc: 'Website yang digunakan untuk Menjual dan membeli produk secara online.', hue: 260, link: 'https://tma-xyz.github.io/Nufora/' },
   { title: 'Website SMK To PTN', image: IMG + 'sptn.png', desc: 'Website yang digunakan untuk mencatat seberapa konsisten dan sampai mana materi yang dipelajari oleh pelajar tersebut.', hue: 190, link: 'https://tma-xyz.github.io/study-myb/begitulah' },
 ]
