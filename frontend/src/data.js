@@ -32,8 +32,8 @@ export const experience = [
 const IMG = `${import.meta.env.BASE_URL}images/`
 
 export const projects = [
-  { title: 'Website Belajar Digital', image: IMG + 'edu.png', desc: 'Website yang digunakan untuk para pelajar untuk belajar secara online.', hue: 130, link: 'https://eduspace.tmaxyz.my.id/' },
-  { title: 'Website Toko Online', image: IMG + 'nfr.png', desc: 'Website yang digunakan untuk menambahkan dan mengedit data alat praktik sekolah secara online.', hue: 260, link: 'https://sipaps.tmaxyz.my.id' },
+  { title: 'Website EduSpace', image: IMG + 'edu.png', desc: 'Website yang digunakan untuk para pelajar untuk belajar secara online.', hue: 130, link: 'https://eduspace.tmaxyz.my.id/' },
+  { title: 'Website SIPAPS', image: IMG + 'nfr.png', desc: 'Website yang digunakan untuk menambahkan dan mengedit data alat praktik sekolah secara online.', hue: 260, link: 'https://sipaps.tmaxyz.my.id' },
   { title: 'Website SMK To PTN', image: IMG + 'sptn.png', desc: 'Website yang digunakan untuk mencatat seberapa konsisten dan sampai mana materi yang dipelajari oleh pelajar tersebut.', hue: 190, link: 'https://tma-xyz.github.io/study-myb/begitulah' },
 ]
 
@@ -49,6 +49,7 @@ export const techStack = [
   { name: 'PHP', badge: 'PHP', color: '#777BB4' },
   { name: 'Tailwindcss', badge: 'TW', color: '#38BDF8' },
   { name: 'PostgreSQL', badge: 'PG', color: '#4169E1' },
+  { name: 'Supabase', badge: 'SB', color: '#3ECF8E' },
   { name: 'Github', badge: 'GH', color: '#FFF5E6' },
   { name: 'Vercel', badge: '▲', color: '#FFF5E6' },
 ]
